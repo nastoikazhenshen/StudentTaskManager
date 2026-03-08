@@ -15,7 +15,6 @@ public class Task {
     @JsonProperty("status")
     private String status;  // "Pending" or "Completed"
 
-    // Default constructor needed for Jackson
     public Task() {}
 
     public Task(int id, String title, String description, String status) {
@@ -25,7 +24,6 @@ public class Task {
         this.status = status;
     }
 
-    // Getters and setters
     public int getId() {
         return id;
     }
