@@ -10,7 +10,7 @@ public class TaskManager {
     public TaskManager() {
         this.fileManager = new FileManager();
         this.tasks = fileManager.loadTasks();
-        this.nextId = tasks.isEmpty() ? 1 : tasks.get(tasks.size() - 1).getId() + 1;
+        this.nextId = getNextId();
     }
 
     public void addTask(String title, String description) {
@@ -35,29 +35,33 @@ public class TaskManager {
     }
 
     public void markCompleted(int id) {
-        for (Task task : tasks) {
-            if (task.getId() == id) {
-                if ("Completed".equals(task.getStatus())) {
-                    System.out.println("Task is already completed.");
-                } else {
-                    task.setStatus("Completed");
-                    fileManager.saveTasks(tasks);
-                    System.out.println("Task marked as completed.");
-                }
-                return;
-            }
+        Task task = findTaskById(id);
+
+        if (task == null) {
+            System.out.println("Task with ID " + id + " not found.");
+            return;
         }
-        System.out.println("Task with ID " + id + " not found.");
+
+        if ("Completed".equals(task.getStatus())) {
+            System.out.println("Task is already completed.");
+        } else {
+            task.setStatus("Completed");
+            fileManager.saveTasks(tasks);
+            System.out.println("Task marked as completed.");
+        }
     }
 
     public void deleteTask(int id) {
-        boolean removed = tasks.removeIf(task -> task.getId() == id);
-        if (removed) {
-            fileManager.saveTasks(tasks);
-            System.out.println("Task deleted successfully.");
-        } else {
+        Task task = findTaskById(id);
+
+        if (task == null) {
             System.out.println("Task with ID " + id + " not found.");
+            return;
         }
+
+        tasks.remove(task);
+        fileManager.saveTasks(tasks);
+        System.out.println("Task deleted successfully.");
     }
 
     public void saveTasksManually() {
@@ -66,21 +70,43 @@ public class TaskManager {
     }
 
     public void editTask(int id, String newTitle, String newDesc) {
+        Task task = findTaskById(id);
+
+        if (task == null) {
+            System.out.println("Task with ID " + id + " not found.");
+            return;
+        }
+
+        if (!newTitle.isEmpty()) {
+            task.setTitle(newTitle);
+        }
+
+        if (!newDesc.isEmpty()) {
+            task.setDescription(newDesc);
+        }
+
+        fileManager.saveTasks(tasks);
+        System.out.println("Task updated successfully.");
+    }
+
+    private Task findTaskById(int id) {
         for (Task task : tasks) {
             if (task.getId() == id) {
-                if (!newTitle.isEmpty()) {
-                    task.setTitle(newTitle);
-                }
-
-                if (!newDesc.isEmpty()) {
-                    task.setDescription(newDesc);
-                }
-
-                fileManager.saveTasks(tasks);
-                System.out.println("Task updated successfully.");
-                return;
+                return task;
             }
         }
-        System.out.println("Task with ID " + id + " not found.");
+        return null;
+    }
+
+    private int getNextId() {
+        int maxId = 0;
+
+        for (Task task : tasks) {
+            if (task.getId() > maxId) {
+                maxId = task.getId();
+            }
+        }
+
+        return maxId + 1;
     }
 }
