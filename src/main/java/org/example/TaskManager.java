@@ -13,6 +13,7 @@ public class TaskManager {
         this.nextId = getNextId();
     }
 
+    //Creates a new task and saves it to storage
     public void addTask(String title, String description) {
         if (title == null || title.isBlank()) {
             System.out.println("Title cannot be empty.");
@@ -25,6 +26,7 @@ public class TaskManager {
         System.out.println("Task added successfully.");
     }
 
+    //Prints all task to console
     public void listTasks() {
         if (tasks.isEmpty()) {
             System.out.println("No tasks found.");
@@ -39,6 +41,7 @@ public class TaskManager {
         }
     }
 
+    //Marks task as completed by id
     public void markCompleted(int id) {
         Task task = findTaskById(id);
 
@@ -55,7 +58,7 @@ public class TaskManager {
             System.out.println("Task marked as completed.");
         }
     }
-
+    //Deletes task by id
     public void deleteTask(int id) {
         Task task = findTaskById(id);
 
@@ -74,6 +77,7 @@ public class TaskManager {
         System.out.println("Tasks have been saved manually.");
     }
 
+    //Updates task's title or description
     public void editTask(int id, String newTitle, String newDesc) {
         Task task = findTaskById(id);
 
@@ -94,6 +98,7 @@ public class TaskManager {
         System.out.println("Task updated successfully.");
     }
 
+    //Finds task in list by id
     private Task findTaskById(int id) {
         return tasks.stream()
                 .filter(task -> task.getId() == id)
