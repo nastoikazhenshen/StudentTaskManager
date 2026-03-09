@@ -14,6 +14,11 @@ public class TaskManager {
     }
 
     public void addTask(String title, String description) {
+        if (title == null || title.isBlank()) {
+            System.out.println("Title cannot be empty.");
+            return;
+        }
+
         Task task = new Task(nextId++, title, description, "Pending");
         tasks.add(task);
         fileManager.saveTasks(tasks);
