@@ -3,7 +3,7 @@ package org.example;
 import java.util.List;
 
 public class TaskManager {
-    private List<Task> tasks;
+    private final List<Task> tasks;
     private int nextId;
     private final FileManager fileManager;
 
