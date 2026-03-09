@@ -1,11 +1,6 @@
 package org.example;
 
-import org.example.FileManager;
-import org.example.Task;
-
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 public class TaskManager {
     private List<Task> tasks;
@@ -70,21 +65,13 @@ public class TaskManager {
         System.out.println("Tasks have been saved manually.");
     }
 
-    public void editTask(int id, Scanner scanner) {
+    public void editTask(int id, String newTitle, String newDesc) {
         for (Task task : tasks) {
             if (task.getId() == id) {
-                System.out.println("Current task:");
-                System.out.println("Title: " + task.getTitle());
-                System.out.println("Description: " + task.getDescription());
-
-                System.out.print("Enter new title (or press Enter to keep current): ");
-                String newTitle = scanner.nextLine().trim();
                 if (!newTitle.isEmpty()) {
                     task.setTitle(newTitle);
                 }
 
-                System.out.print("Enter new description (or press Enter to keep current): ");
-                String newDesc = scanner.nextLine().trim();
                 if (!newDesc.isEmpty()) {
                     task.setDescription(newDesc);
                 }

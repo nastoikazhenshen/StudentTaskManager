@@ -48,9 +48,15 @@ public class Main {
                     break;
 
                 case "5":
-                    Integer editId = readTaskId(scanner, "Enter task ID to edit: ");
+                    Integer editId = readTaskId(scanner, "ID to edit: ");
                     if (editId != null) {
-                        manager.editTask(editId, scanner);
+                        System.out.print("New title: ");
+                        String newTitle = scanner.nextLine().trim();
+
+                        System.out.print("New description: ");
+                        String newDesc = scanner.nextLine().trim();
+
+                        manager.editTask(editId, newTitle, newDesc);
                     }
                     break;
 
