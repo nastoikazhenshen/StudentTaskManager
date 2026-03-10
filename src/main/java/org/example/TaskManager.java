@@ -58,6 +58,7 @@ public class TaskManager {
             System.out.println("Task marked as completed.");
         }
     }
+
     //Deletes task by id
     public void deleteTask(int id) {
         Task task = findTaskById(id);

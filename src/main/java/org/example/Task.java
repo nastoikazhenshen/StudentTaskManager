@@ -15,7 +15,8 @@ public class Task {
     @JsonProperty("status")
     private String status;  // "Pending" or "Completed"
 
-    public Task() {}
+    public Task() {
+    }
 
     public Task(int id, String title, String description, String status) {
         this.id = id;
